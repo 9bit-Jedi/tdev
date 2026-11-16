@@ -124,3 +124,6 @@ if [ -f '/home/utsah/google-cloud-sdk/path.zsh.inc' ]; then . '/home/utsah/googl
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/home/utsah/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/utsah/google-cloud-sdk/completion.zsh.inc'; fi
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
