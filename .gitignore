@@ -1,2 +1,4 @@
 .directory
 graphify-out/
+laxy-lock.json
+nvim/lazy-lock.json

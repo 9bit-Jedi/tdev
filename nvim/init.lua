@@ -402,17 +402,21 @@ require("lazy").setup({
 
         {
             "nvim-treesitter/nvim-treesitter",
-            -- master branch: `main` requires nvim 0.12 (uses vim.list). Bump when nvim >= 0.12.
-            branch = "master",
+            -- `master` is frozen and breaks on nvim 0.12 ("attempt to call method 'range'"). Use `main`.
+            branch = "main",
+            lazy = false,
             build = ":TSUpdate",
-            man = "nvim-treesitter.configs",
-            opts = {
-                ensure_installed = {
+            config = function()
+                require("nvim-treesitter").install({
                     "lua", "python", "javascript", "typescript", "html", "css", "json", "elm",
                     "vim", "vimdoc", "bash", "markdown", "markdown_inline",
-                },
-                highlight = { enable = true, additional_vim_regex_highlighting = false },
-            },
+                })
+                vim.api.nvim_create_autocmd("FileType", {
+                    callback = function(args)
+                        pcall(vim.treesitter.start, args.buf)
+                    end,
+                })
+            end,
         },
 
         {
