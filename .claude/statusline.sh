@@ -17,8 +17,10 @@ IFS=$'\t' read -r model cwd cost effort tpath < <(jq -r '[
 ] | @tsv' <<<"$input")
 
 # context window still comes from settings
-settings=~/.claude/settings.json
-win=200000; [[ "$(jq -r '.model // ""' "$settings" 2>/dev/null)" == *"[1m]"* ]] && win=1000000
+# settings=~/.claude/settings.json
+# win=200000; [[ "$(jq -r '.model // ""' "$settings" 2>/dev/null)" == *"[1m]"* ]] && win=1000000
+win=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
+[[ -z "$win" ]] && { win=200000; [[ "$(jq -r '.model // ""' "$settings" 2>/dev/null)" == *"[1m]"* ]] && win=1000000 }
 
 human() { local n=$1; if (( n >= 1000000 )); then printf '%.1fM' "$((n/100000))e-1"; elif (( n >= 1000 )); then printf '%dk' "$((n/1000))"; else printf '%d' "$n"; fi }
 

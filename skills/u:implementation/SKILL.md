@@ -45,4 +45,8 @@ description: Implement a Linear issue end-to-end via worktree, plan approval, fo
 
 9. Copy the current claude conversation to the new worktree. Use `cp ~/.claude/projects/-home-utsah-codingal-main/<CLAUDE_SESSION_ID-uuid>* ~/.claude/projects/<new-worktree-folder-name>/`. If sister folder doesn't exist, use mkdir.
 
+   * Then rewrite the recorded `cwd` in the copy, or `/resume` won't list it in the worktree:
+     `sed -i 's#"cwd":"/home/utsah/codingal/main#"cwd":"/home/utsah/codingal/<worktree-name>#g' ~/.claude/projects/<new-worktree-folder-name>/<CLAUDE_SESSION_ID-uuid>.jsonl`
+   * Do this as the last step, so the copy includes the full conversation.
+
 Core rule: Understand → Inspect → Plan → Get approval → Implement → Validate → Suggest commit message.
